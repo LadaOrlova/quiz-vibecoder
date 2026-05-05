@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вайбкодер ли ты? — квиз от Школы Вани Замесина</title>
+<meta name="description" content="12 честных вопросов, которые покажут, на каком ты этаже вайбкодинга — от зрителя из зала до местного мага.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --black: #0E0E0E;
+    --ink: #1E1E1E;
+    --white: #FFFFFF;
+    --cream: #F8F7F0;
+    --orange: #EA8B0E;
+    --orange-hover: #D47D0D;
+    --cyan: #D3F7FA;
+    --green: #C9F4D2;
+    --yellow: #FFFCCE;
+    --lavender: #EDE9FE;
+    --pink: #FFD9E5;
+    --border: #E3E3E2;
+    --muted: rgba(0,0,0,0.55);
+    --shadow: 0 6px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 14px 40px rgba(0,0,0,0.12);
+    --radius: 18px;
+    --radius-sm: 10px;
+    --radius-btn: 6px;
+    --max-w: 880px;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'IBM Plex Serif', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+
+  /* === HERO === */
+  .hero {
+    padding: 80px 0 56px;
+    text-align: center;
+    position: relative;
+  }
+  .terminal-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--black);
+    color: #C9F4D2;
+    padding: 8px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+  .terminal-tag::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: #C9F4D2;
+    border-radius: 50%;
+    animation: blink 1.2s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.2; } }
+
+  h1.hero-title {
+    font-size: clamp(2.4rem, 7vw, 4.8rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--orange);
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 36px;
+  }
+  .hero-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  .meta-pill {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+  .meta-pill b { font-weight: 700; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    box-shadow: 4px 4px 0 var(--orange);
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--orange); }
+  .btn:active { transform: translate(0, 0); box-shadow: 2px 2px 0 var(--orange); }
+  .btn-orange { background: var(--orange); box-shadow: 4px 4px 0 var(--black); }
+  .btn-orange:hover { box-shadow: 6px 6px 0 var(--black); }
+
+  /* === STAGE === */
+  .stage { padding: 0 0 80px; }
+
+  .progress {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    padding: 16px 0 8px;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+  }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), #ff5e7e);
+    width: 0%;
+    transition: width .35s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .question-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    margin-top: 24px;
+    box-shadow: var(--shadow);
+    animation: slideIn .35s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .q-title {
+    font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .q-hint {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option {
+    display: block;
+    cursor: pointer;
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    transition: all .15s ease;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .option:hover { border-color: var(--ink); transform: translateX(2px); }
+  .option.selected {
+    background: var(--yellow);
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .option-key {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 7px;
+    margin-right: 10px;
+    font-weight: 600;
+  }
+  .option.selected .option-key { background: var(--ink); color: var(--yellow); border-color: var(--ink); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    box-shadow: none;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--ink); color: var(--ink); transform: none; box-shadow: none; }
+  .btn-ghost:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--border); }
+
+  /* === RESULT === */
+  .result {
+    display: none;
+    padding: 60px 0 80px;
+  }
+  .result.active { display: block; animation: slideIn .5s ease; }
+
+  .result-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 48px 36px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bg, var(--cyan));
+    opacity: 0.4;
+    z-index: 0;
+  }
+  .result-content { position: relative; z-index: 1; }
+
+  .result-emoji {
+    font-size: clamp(4rem, 12vw, 7rem);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: inline-block;
+    animation: bounce 1.4s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  .result-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    background: var(--black);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .result-name {
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  .result-score {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .result-score b { color: var(--ink); font-weight: 600; }
+  .result-desc {
+    font-size: 1.05rem;
+    color: var(--ink);
+    max-width: 540px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+  .result-takeaway {
+    background: var(--white);
+    border: 1.5px dashed var(--ink);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    max-width: 540px;
+    margin: 0 auto 32px;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  .result-takeaway b { display: block; margin-bottom: 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); }
+
+  .result-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* === BOOST CTA === */
+  .boost-cta {
+    margin-top: 48px;
+    background: var(--ink);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 48px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .boost-cta::before {
+    content: '🚀';
+    position: absolute;
+    font-size: 14rem;
+    right: -30px;
+    bottom: -50px;
+    opacity: 0.07;
+    transform: rotate(-15deg);
+  }
+  .boost-cta-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--orange);
+    margin-bottom: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .boost-cta h2 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .boost-cta p {
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .boost-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .boost-feature {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    font-size: 0.86rem;
+    text-align: left;
+  }
+  .boost-feature b { display: block; color: var(--orange); font-size: 1.4rem; font-weight: 700; margin-bottom: 2px; }
+
+  .boost-cta .btn-orange { box-shadow: 4px 4px 0 rgba(255,255,255,0.25); position: relative; }
+  .boost-cta .btn-orange:hover { box-shadow: 6px 6px 0 rgba(255,255,255,0.35); }
+
+  /* === AUTHOR === */
+  .author-card {
+    margin-top: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .author-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange) 0%, #ff5e7e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 2.6rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .author-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .author-name {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+  .author-bullets {
+    list-style: none;
+    margin: 0 0 18px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .author-bullets li {
+    font-size: 0.92rem;
+    color: var(--muted);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .author-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-weight: 700;
+  }
+  .author-tg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 2px;
+    transition: color .15s ease;
+  }
+  .author-tg:hover { color: var(--orange); }
+
+  @media (max-width: 600px) {
+    .author-card { grid-template-columns: 1fr; text-align: center; padding: 28px 22px; }
+    .author-avatar { margin: 0 auto; }
+    .author-bullets li { text-align: left; }
+  }
+
+  /* === FOOTER === */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--orange); }
+
+  /* === MISC === */
+  .stickers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .sticker {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: float 6s ease-in-out infinite;
+  }
+  .sticker:nth-child(1) { top: 20%; left: 5%; animation-delay: 0s; }
+  .sticker:nth-child(2) { top: 30%; right: 8%; animation-delay: 1.5s; }
+  .sticker:nth-child(3) { bottom: 15%; left: 12%; animation-delay: 3s; }
+  .sticker:nth-child(4) { bottom: 25%; right: 6%; animation-delay: 4.5s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  @media (max-width: 600px) {
+    .question-card { padding: 28px 22px; }
+    .result-card { padding: 36px 22px; }
+    .boost-cta { padding: 36px 22px; }
+    .nav-row { flex-direction: column-reverse; }
+    .nav-row .btn, .nav-row .btn-ghost { width: 100%; justify-content: center; }
+    .sticker { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO / INTRO ===== -->
+<section class="hero" id="intro">
+  <div class="stickers" aria-hidden="true">
+    <div class="sticker">🦥</div>
+    <div class="sticker">🛠️</div>
+    <div class="sticker">🚀</div>
+    <div class="sticker">🧙</div>
+  </div>
+  <div class="wrap">
+    <div class="terminal-tag">$ are_you_a_vibecoder.run</div>
+    <h1 class="hero-title">Вайбкодер <em>ли ты?</em></h1>
+    <p class="hero-sub">10 вопросов про вайбкодинг, виспер, деплой, PRD, MCP и прочий набор непонятных слов. Если половину из этого слышишь впервые — нормально, для этого и сделали.</p>
+    <div class="hero-meta">
+      <span class="meta-pill">⏱ <b>3 минуты</b></span>
+      <span class="meta-pill">📊 <b>5 уровней</b> в финале</span>
+      <span class="meta-pill">🎁 Персональная рекомендация</span>
+    </div>
+    <br>
+    <button class="btn" onclick="startQuiz()">Поехали →</button>
+  </div>
+</section>
+
+<!-- ===== QUIZ STAGE ===== -->
+<section class="stage" id="stage" style="display:none;">
+  <div class="wrap">
+    <div class="progress">
+      <div class="progress-row">
+        <span id="progress-text">Вопрос 1 / 10</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="question-card" id="qcard"></div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="btn-back" onclick="prev()" disabled>← Назад</button>
+      <button class="btn" id="btn-next" onclick="next()" disabled>Дальше →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section class="result" id="result">
+  <div class="wrap">
+    <div class="result-card" id="result-card">
+      <div class="result-content" id="result-content"></div>
+    </div>
+
+    <!-- BOOST CTA -->
+    <div class="boost-cta">
+      <div class="boost-cta-tag">⚡ BOOST — интенсив по вайбкодингу</div>
+      <h2>Неделя — и ты собираешь продукты с AI как со вторым пилотом</h2>
+      <p>5 живых воркшопов с тренером и поддержкой от кураторов. Работаешь над <b>своей</b> идеей: PRD, лендинг, MVP, деплой, скиллы, агенты, Telegram-бот. К концу недели ты вайбкодишь свободно: пишешь скрипты, собираешь лендинги, автоматизируешь рутину, делаешь то, что давно хотел.</p>
+
+      <div class="boost-features">
+        <div class="boost-feature">5 живых воркшопов с тренером</div>
+        <div class="boost-feature">Самый мощный стек инструментов для вайбкодинга</div>
+        <div class="boost-feature">Продуктовые шаблоны на базе AJTBD</div>
+      </div>
+
+      <a class="btn btn-orange" id="boost-link" target="_blank" rel="noopener">Хочу на BOOST →</a>
+    </div>
+
+    <!-- Author -->
+    <div class="author-card">
+      <div class="author-avatar">ВЗ</div>
+      <div>
+        <div class="author-tag">Автор программы интенсива</div>
+        <h3 class="author-name">Иван Замесин</h3>
+        <ul class="author-bullets">
+          <li>Эксперт №1 среди российских IT-продакт-менеджеров</li>
+          <li>11+ лет в продуктовом менеджменте</li>
+          <li>Автор методологии Advanced JTBD и фреймворка AURA</li>
+          <li>Консультант и ментор ведущих компаний</li>
+        </ul>
+        <a class="author-tg" href="https://t.me/zamesin" target="_blank" rel="noopener">
+          📨 Telegram-канал @zamesin →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Сделано в <a href="https://zamesin.ru" target="_blank">Школе Вани Замесина</a> · Не бот, но подозрительно похоже
+</footer>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Лучшее объяснение слова «вайбкодинг»:",
+    hint: "Своими словами, без википедии.",
+    options: [
+      { t: "Кодить под вайбовую музыку", s: 0 },
+      { t: "Кодить, не зная синтаксиса — на чувстве", s: 1 },
+      { t: "Создавать продукты с AI как с напарником-разработчиком", s: 3 },
+      { t: "Маркетинговый булшит", s: 0 },
+    ]
+  },
+  {
+    q: "Когда ты в последний раз говорил вслух «давай, родной, сделай нормально» нейросети?",
+    hint: "Можно даже шёпотом. Мы никому не скажем.",
+    options: [
+      { t: "Сегодня. Иногда матом.", s: 3 },
+      { t: "На прошлой неделе пару раз", s: 2 },
+      { t: "Никогда — я с ней на «Вы»", s: 1 },
+      { t: "Я с нейросетями не разговариваю", s: 0 },
+    ]
+  },
+  {
+    q: "На каком стеке ты сейчас вайбкодишь?",
+    hint: "Один ответ — самый близкий к твоей реальности. Не как хочется выглядеть, а как есть.",
+    options: [
+      { t: "Прошу Яндекс.Алису выключить свет. Это считается?", s: 0 },
+      { t: "ChatGPT или Claude в браузере. «Копировать → вставить» — мой стек.", s: 0 },
+      { t: "Cursor / Lovable / Replit / Bubble — тыкаю кнопочки, копирую промпты, иногда работает", s: 1 },
+      { t: "Claude Code или Codex CLI прям в VS Code, подписку $100+ уже оплатил, на чай не остаётся", s: 2 },
+      { t: "Claude Code Max + OpenRouter, жонглирую Sonnet / Opus / Gemini под задачу, диктую через Wispr Flow", s: 3 },
+    ]
+  },
+  {
+    q: "Как ты ставишь задачу AI-агенту перед тем, как он что-то начнёт делать?",
+    hint: "От «сделай мне сайт» до структурированного контекста.",
+    options: [
+      { t: "Одной фразой: «сделай мне X»", s: 0 },
+      { t: "Описываю абзацем, что хочу, иногда кидаю референс", s: 1 },
+      { t: "Пишу PRD через промпт «задавай мне вопросы» — модель меня интервьюирует, получаю ТЗ", s: 2 },
+      { t: "Веду репо с PRD, сегментами, JTBD, расшифровками. CLAUDE.md с правилами проекта. Контекст подтягивается сам.", s: 3 },
+    ]
+  },
+  {
+    q: "Контекст в чате забит на 70%. Качество ответов поплыло. Твои действия:",
+    hint: "Контекст — это то, что нейросеть «помнит» в текущем диалоге.",
+    options: [
+      { t: "Продолжаю мучить — может, додумает", s: 0 },
+      { t: "/compact или начинаю новый чат с саммари", s: 3 },
+      { t: "Перезагружаю комп", s: 1 },
+      { t: "Иду пить чай — устал", s: 1 },
+    ]
+  },
+  {
+    q: "Нейросеть пишет: «теперь задеплой это сама». Ты:",
+    hint: "Классическая ловушка: AI скидывает рутину на тебя.",
+    options: [
+      { t: "Иду гуглить, как деплоить, и делаю руками 4 часа", s: 1 },
+      { t: "Пишу: «Нет, делай сам» — и она делает", s: 3 },
+      { t: "Зову друга-программиста", s: 0 },
+      { t: "Какой такой деплой?", s: 0 },
+    ]
+  },
+  {
+    q: "До какого состояния ты доводишь свои продукты?",
+    hint: "Лендинг — это обложка, не продукт. Считается то, чем можно пользоваться.",
+    options: [
+      { t: "Не доводил ничего, застреваю на середине или бросаю", s: 0 },
+      { t: "Что-то работает у меня локально. Никто кроме меня не пользовался.", s: 1 },
+      { t: "Задеплоил на сервер, есть публичная ссылка, могу показать", s: 2 },
+      { t: "На своём VPS, с базой и доменом. Реальные люди пользовались (или сам пользуюсь каждый день).", s: 3 },
+    ]
+  },
+  {
+    q: "Что у тебя из переиспользуемой автоматизации?",
+    hint: "Скиллы, агенты, MCP — три разные вещи. Топовые вайбкодеры используют все три.",
+    options: [
+      { t: "Ничего. Каждый раз пишу промпт с нуля.", s: 0 },
+      { t: "Сохраняю удачные промпты в заметках / Notion и копирую при необходимости", s: 1 },
+      { t: "Сделал свои /skills (slash-команды) для повторяющихся задач — ресёрч, посты, разбор созвонов", s: 2 },
+      { t: "Гоняю subagents параллельно (10+ на задаче), подключил MCP к Telegram / Sheets / Figma, есть свои плагины", s: 3 },
+    ]
+  },
+  {
+    q: "Ты говоришь голосом или печатаешь?",
+    hint: "Wispr Flow / Whisper / встроенная диктовка — топовые вайбкодеры обычно говорят, не печатают.",
+    options: [
+      { t: "Печатаю всё руками. Голос — это для звонков.", s: 0 },
+      { t: "Голосом отвечаю в мессенджерах, нейросети — печатаю", s: 1 },
+      { t: "Иногда диктую длинные промпты, но базово печатаю", s: 2 },
+      { t: "Говорю с нейросетью голосом — печатать медленно и неудобно", s: 3 },
+    ]
+  },
+  {
+    q: "«Сделай за выходные работающий продукт с лендингом и деплоем» — твоя реакция:",
+    hint: "Только честно — мы поверим.",
+    options: [
+      { t: "Жесть, вы чо?? Это нереально за выходные. Дайте хотя бы три месяца и команду из пяти человек.", s: 0 },
+      { t: "Не сделаю — нужна команда", s: 1 },
+      { t: "Сделаю, но кровью, потом и тремя нервными срывами", s: 2 },
+      { t: "Уже представляю, что соберу. И ещё на Sunday brunch успею.", s: 3 },
+    ]
+  },
+];
+
+const RESULTS = [
+  {
+    min: 0, max: 6,
+    emoji: "🦥",
+    tag: "Уровень 1 из 5",
+    name: "Зритель из зала",
+    bg: "var(--lavender)",
+    bgHex: "#EDE9FE",
+    desc: "Ты пока на трибунах: смотришь, как другие собирают продукты на выходных, и думаешь «как они это делают». Спойлер: они учились. И у них тоже сначала ничего не получалось.",
+    takeaway: "Хорошая новость: с этой точки растут быстрее всего. Один воркшоп — и ты впервые увидишь, как PRD пишется голосом за 15 минут."
+  },
+  {
+    min: 7, max: 13,
+    emoji: "🐣",
+    tag: "Уровень 2 из 5",
+    name: "Цыплёнок-пионер",
+    bg: "var(--yellow)",
+    bgHex: "#FFFCCE",
+    desc: "Ты открывал Cursor пару раз, делал нейросеткой кнопку, кнопка появлялась. Потом начались приключения: контекст, деплой, что-то сломалось. Это нормальный этап — главное на нём не зависнуть на год.",
+    takeaway: "Тебе нужны не новые туториалы, а живая практика по своему проекту. Без неё это дорога с тысячью развилок и без карты."
+  },
+  {
+    min: 14, max: 20,
+    emoji: "🛠️",
+    tag: "Уровень 3 из 5",
+    name: "Гаражный самоделкин",
+    bg: "var(--cyan)",
+    bgHex: "#D3F7FA",
+    desc: "Что-то деплоишь, что-то ломаешь, ошибки гуглишь сам. Уровень: «работает у меня». Ты уже знаешь радость «оно само работает!» — но ещё не знаешь радость «я делаю это в 5 раз быстрее, чем месяц назад».",
+    takeaway: "Тебе пора систематизировать: научиться писать скиллы, гонять субагентов и не собирать одно и то же по третьему кругу руками."
+  },
+  {
+    min: 21, max: 26,
+    emoji: "🚀",
+    tag: "Уровень 4 из 5",
+    name: "Боевой вайбкодер",
+    bg: "var(--green)",
+    bgHex: "#C9F4D2",
+    desc: "Ты понимаешь, когда AI справится сам, а когда нужно вмешаться. MVP за выходные — твоя норма. Контекст не пугает, деплой не пугает, новые модели — повод посмотреть, что они могут.",
+    takeaway: "Дальше — команды агентов, кастомные пайплайны и AI-продукты. Это уже не про «попробовать», это про производство."
+  },
+  {
+    min: 27, max: 30,
+    emoji: "🧙",
+    tag: "Уровень 5 из 5",
+    name: "Местный маг",
+    bg: "var(--pink)",
+    bgHex: "#FFD9E5",
+    desc: "Сам пишешь скиллы, гоняешь субагентов, не паникуешь от 70% контекста и знаешь, чем Opus отличается от Sonnet на твоих задачах. Тебе уже впору вести свои воркшопы.",
+    takeaway: "Приходи не учиться, а обмениваться. На BOOST маги обычно находят то, до чего сами не дошли — и заодно знакомятся с такими же странными людьми."
+  },
+];
+
+const MAX_SCORE = 30;
+
+const BOOST_URL = "https://boost-intensive.ru/?utm_source=site&utm_medium=referral&utm_campaign=launch_boost&utm_content=banner";
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+
+function startQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('stage').style.display = 'block';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function render() {
+  const q = QUESTIONS[current];
+  const card = document.getElementById('qcard');
+  card.innerHTML = `
+    <div class="q-num">Вопрос ${current + 1} из ${QUESTIONS.length}</div>
+    <h2 class="q-title">${q.q}</h2>
+    <p class="q-hint">${q.hint}</p>
+    <div class="options" id="options"></div>
+  `;
+  const optsEl = document.getElementById('options');
+  const keys = ['A','B','C','D','E','F'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option' + (answers[current] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="option-key">${keys[i]}</span>${opt.t}`;
+    btn.onclick = () => select(i);
+    optsEl.appendChild(btn);
+  });
+
+  document.getElementById('progress-text').textContent = `Вопрос ${current + 1} / ${QUESTIONS.length}`;
+  const pct = Math.round(((current) / QUESTIONS.length) * 100);
+  document.getElementById('progress-percent').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  document.getElementById('btn-back').disabled = current === 0;
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = answers[current] === null;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? 'Узнать результат →' : 'Дальше →';
+}
+
+function select(i) {
+  answers[current] = i;
+  render();
+}
+
+function next() {
+  if (answers[current] === null) return;
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    finish();
+  }
+}
+
+function prev() {
+  if (current > 0) {
+    current--;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function finish() {
+  let total = 0;
+  answers.forEach((a, i) => { if (a !== null) total += QUESTIONS[i].options[a].s; });
+  const result = RESULTS.find(r => total >= r.min && total <= r.max);
+
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-percent').textContent = '100%';
+
+  document.getElementById('stage').style.display = 'none';
+  const card = document.getElementById('result-card');
+  card.style.setProperty('--bg', result.bg);
+
+  window._lastResult = result;
+  window._lastTotal = total;
+
+  document.getElementById('result-content').innerHTML = `
+    <div class="result-emoji">${result.emoji}</div>
+    <div class="result-tag">${result.tag}</div>
+    <h2 class="result-name">${result.name}</h2>
+    <div class="result-score">Твой счёт: <b>${total} / ${MAX_SCORE}</b></div>
+    <p class="result-desc">${result.desc}</p>
+    <div class="result-takeaway">
+      <b>Что с этим делать</b>
+      ${result.takeaway}
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-ghost" onclick="restart()">↻ Пройти ещё раз</button>
+      <button class="btn" onclick="shareResult()">📤 Поделиться результатом</button>
+    </div>
+  `;
+
+  document.getElementById('boost-link').href = BOOST_URL;
+  document.getElementById('result').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('intro').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function shareResult() {
+  const result = window._lastResult;
+  const total = window._lastTotal;
+  const url = window.location.href;
+  const text = `Прошёл квиз «Вайбкодер ли ты?» от Школы Вани Замесина — оказался ${result.emoji} ${result.name} (${total} / ${MAX_SCORE} баллов). А ты кто? Проверь себя →`;
+  const shareData = { title: 'Вайбкодер ли ты?', text, url };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(text + ' ' + url);
+    showToast('Скопировано — кидай в чат ✌️');
+  } catch {
+    showToast('Скопируй вручную: ' + url);
+  }
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0E0E0E;color:#FFF;padding:14px 22px;border-radius:10px;font-weight:500;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:slideIn .3s';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+</script>
+
+</body>
+</html>
